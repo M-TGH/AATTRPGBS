@@ -30,7 +30,11 @@ export class Encounter {
     readonly player: Combatant,
     readonly adversary: Combatant,
     readonly maxRounds: number,
-  ) {}
+  ) {
+    if (!Number.isSafeInteger(maxRounds) || maxRounds < 1) {
+      throw new RangeError("maxRounds must be a whole number greater than zero.");
+    }
+  }
 
   /** Each run starts at full HP. Use a fresh source from the seed unless a caller supplies one. */
   simulate(_seed: number, _random?: Random): EncounterResult {
