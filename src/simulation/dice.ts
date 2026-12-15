@@ -1,8 +1,12 @@
-/** The random source returns a value in [0, 1). */
-export function rollDie(sides: number, random: () => number): number {
+import { Random } from "random";
+
+export function rollDie(sides: number, _random?: Random): number {
+  const random = _random ?? new Random();
   if (!Number.isSafeInteger(sides) || sides < 2) {
-    throw new RangeError('A die must have a whole number of sides greater than one.');
+    throw new RangeError(
+      "A die must have a whole number of sides greater than one.",
+    );
   }
 
-  return Math.floor(random() * sides) + 1;
+  return random.int(1, sides);
 }
