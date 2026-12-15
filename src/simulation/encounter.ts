@@ -8,8 +8,8 @@ export enum Side {
 
 export interface AttackEvent {
   round?: number;
-  attacker: Combatant;
-  target: Combatant;
+  attackerName: string;
+  targetName: string;
   roll: number;
   total: number;
   hit: boolean;
@@ -99,8 +99,8 @@ export class Encounter {
     const attack = attacker.attack(target, random);
 
     return {
-      attacker,
-      target,
+      attackerName: attacker.stats.name,
+      targetName: target.stats.name,
       roll: attack.roll,
       total: attack.total,
       hit: attack.hit,
