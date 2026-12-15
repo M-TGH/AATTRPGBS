@@ -23,11 +23,11 @@ This is a spare-time project, and the simulation engine is the part I want to bu
 
 ## Run locally
 
-Use Node.js 22.12 or newer to install dependencies and start the Vite dev server.
+Use Node.js 22.22.2 or newer in the 22.x series, 24.15.0 or newer in the 24.x series, or Node.js 26 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-The current browser page rolls a single die through a browser-independent TypeScript module in `src/simulation`. Run `npm run build` to type-check the project and create a production build.
+The current browser page rolls a single die through a browser-independent TypeScript module in `src/simulation`. Run `npm test` to check the dice logic and browser form, or `npm run build` to type-check the project and create a production build.
