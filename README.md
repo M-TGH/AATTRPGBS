@@ -30,4 +30,4 @@ npm ci
 npm run dev
 ```
 
-The current browser page rolls a single die through a browser-independent TypeScript module in `src/simulation`. Run `npm test` to check the dice logic and browser form, or `npm run build` to type-check the project and create a production build.
+Enter stats for both combatants, a round limit, and a seed to run an encounter and see its outcome. The browser also includes a standalone dice roller. Run `npm test` to check the simulation and browser UI, or `npm run build` to type-check the project and create a production build.

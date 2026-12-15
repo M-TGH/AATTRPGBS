@@ -8,19 +8,53 @@
   <body>
     <main>
       <h1>Actually Accurate Tabletop RPG Battle Simulator</h1>
-      <form>
-        <label for="sides">Die</label>
-        <select id="sides" name="sides">
-          <option value="4">d4</option>
-          <option value="6">d6</option>
-          <option value="8">d8</option>
-          <option value="10">d10</option>
-          <option value="12">d12</option>
-          <option value="20" selected>d20</option>
-        </select>
-        <button type="submit">Roll</button>
-        <output for="sides" aria-label="Roll result"></output>
+      <form id="encounter-form" aria-label="Encounter">
+        <div class="combatants">
+          <fieldset>
+            <legend>Player</legend>
+            <div class="stats">
+              <label class="combatant-name">Name <input name="player-name" value="Player" /></label>
+              <label>Max HP <input name="player-maxHp" type="number" min="1" value="10" required /></label>
+              <label>Defense <input name="player-defense" type="number" value="11" required /></label>
+              <label>Attack bonus <input name="player-attackBonus" type="number" value="3" required /></label>
+              <label>Damage <input name="player-damage" type="number" min="0" value="4" required /></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Adversary</legend>
+            <div class="stats">
+              <label class="combatant-name">Name <input name="adversary-name" value="Adversary" /></label>
+              <label>Max HP <input name="adversary-maxHp" type="number" min="1" value="8" required /></label>
+              <label>Defense <input name="adversary-defense" type="number" value="12" required /></label>
+              <label>Attack bonus <input name="adversary-attackBonus" type="number" value="2" required /></label>
+              <label>Damage <input name="adversary-damage" type="number" min="0" value="3" required /></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="encounter-settings">
+          <label>Max rounds <input name="maxRounds" type="number" min="1" max="1000" value="10" required /></label>
+          <label>Seed <input name="seed" type="number" min="-9007199254740991" max="9007199254740991" value="42" required /></label>
+          <button type="submit">Run encounter</button>
+        </div>
+        <output id="encounter-result" aria-label="Encounter outcome"></output>
       </form>
+
+      <details class="dice-roller">
+        <summary>Dice roller</summary>
+        <form id="dice-form">
+          <label for="sides">Die</label>
+          <select id="sides" name="sides">
+            <option value="4">d4</option>
+            <option value="6">d6</option>
+            <option value="8">d8</option>
+            <option value="10">d10</option>
+            <option value="12">d12</option>
+            <option value="20" selected>d20</option>
+          </select>
+          <button type="submit">Roll</button>
+          <output for="sides" aria-label="Roll result"></output>
+        </form>
+      </details>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
